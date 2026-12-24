@@ -1,0 +1,15 @@
+[
+  {"id": "steam-winter-2026", "store": "steam", "name": "Steam Winter Sale 2026", "start": "2026-12-17", "end": "2027-01-04", "url": "https://store.steampowered.com/", "big": true},
+  {"id": "steam-desktop-2027", "store": "steam", "name": "Desktop Companion Fest", "start": "2027-01-14", "end": "2027-01-18", "url": "https://store.steampowered.com/"},
+  {"id": "steam-shop-2027", "store": "steam", "name": "Shop Keeper Fest", "start": "2027-01-25", "end": "2027-02-01", "url": "https://store.steampowered.com/"},
+  {"id": "steam-sheep-2027", "store": "steam", "name": "Sheep Fest", "start": "2027-02-04", "end": "2027-02-08", "url": "https://store.steampowered.com/"},
+  {"id": "steam-coop-2027", "store": "steam", "name": "Couch Co-Op Fest", "start": "2027-02-08", "end": "2027-02-15", "url": "https://store.steampowered.com/"},
+  {"id": "steam-rhythm-2027", "store": "steam", "name": "Rhythm Fest", "start": "2027-03-08", "end": "2027-03-15", "url": "https://store.steampowered.com/"},
+  {"id": "steam-spring-2027", "store": "steam", "name": "Steam Spring Sale 2027", "start": "2027-03-18", "end": "2027-03-25", "url": "https://store.steampowered.com/", "big": true},
+  {"id": "steam-dinos-2027", "store": "steam", "name": "Dinos vs. Robots Fest", "start": "2027-03-29", "end": "2027-04-05", "url": "https://store.steampowered.com/"},
+  {"id": "steam-racing-2027", "store": "steam", "name": "Racing Fest", "start": "2027-04-12", "end": "2027-04-19", "url": "https://store.steampowered.com/"},
+  {"id": "steam-rts-2027", "store": "steam", "name": "Real-Time Strategy Fest", "start": "2027-05-10", "end": "2027-05-17", "url": "https://store.steampowered.com/"},
+  {"id": "steam-mountain-2027", "store": "steam", "name": "Mountaineering Fest", "start": "2027-05-31", "end": "2027-06-03", "url": "https://store.steampowered.com/"},
+  {"id": "steam-next-2027-06", "store": "steam", "name": "Steam Next Fest", "start": "2027-06-14", "end": "2027-06-21", "url": "https://store.steampowered.com/"},
+  {"id": "steam-summer-2027", "store": "steam", "name": "Steam Summer Sale 2027", "start": "2027-06-24", "end": "2027-07-08", "url": "https://store.steampowered.com/", "big": true}
+]

@@ -1,0 +1,42 @@
+{
+  "profanity": {
+    "en": ["fuck*", "motherfuck*", "bullshit", "bitch*", "asshole*", "bastard*", "dickhead*", "cunt*", "wanker*", "prick", "twat*", "stfu", "dumbass*", "jackass*", "shit", "shits", "shitty", "shithead*", "shitting", "shitshow*", "piece of shit"],
+    "hu": ["kurva*", "kurvá*", "geci*", "gecí*", "fasz*", "picsa*", "picsá*", "pinád*", "baszd*", "bazdmeg*", "bazmeg*", "baszki*", "megbasz*", "kibasz*", "elbasz*", "szopd*", "szopj*", "szar", "szarj*", "szarfejű*", "köcsög*", "ribanc*", "seggfej*", "mocskos kurva", "anyádat", "a jó anyád*", "kurva anyád*"],
+    "de": ["scheiße*", "scheiss*", "fick*", "gefickt*", "arschloch*", "arsch", "wichser*", "hurensohn*", "fotze*", "schlampe*", "miststück*", "verpiss*", "missgeburt*", "hure", "huren"],
+    "es": ["mierda*", "puta*", "puto*", "hijo de puta", "hijueputa*", "gilipollas", "cabron*", "cabrón*", "joder*", "coño*", "pendejo*", "chinga*", "capullo*", "verga", "vergas"],
+    "fr": ["merde*", "putain*", "connard*", "connasse*", "salope*", "enculé*", "encule*", "fils de pute", "fdp", "ntm", "nique*", "batard*", "bâtard*", "bordel", "pute", "putes"],
+    "ja": ["くそったれ", "クソ野郎", "くそ野郎", "死ね", "しね", "ばかやろう", "馬鹿野郎", "うざい", "きもい"]
+  },
+  "hate": {
+    "en": ["nigger*", "nigga*", "faggot*", "fag", "fags", "spic", "spics", "chink*", "gook*", "wetback*", "paki", "pakis", "tranny*", "trannies", "coon", "coons", "heil hitler", "sieg heil", "white power", "gas the", "kike", "kikes", "retarded*", "you retard", "fucking retard"],
+    "hu": ["nigger*", "néger*", "cigó*", "büdös cigány*", "mocskos cigány*", "büdös zsidó*", "mocskos zsidó*", "zsidózás", "buzi*", "buzer*", "köcsög buzi*", "retardált*", "heil hitler", "sieg heil", "gázkamrába"],
+    "de": ["nigger*", "neger*", "kanake*", "zigeuner*", "schwuchtel*", "judensau*", "spast", "spasti*", "heil hitler", "sieg heil", "ausländer raus", "vergasen"],
+    "es": ["sudaca*", "maricon*", "maricón*", "negro de mierda", "moro de mierda", "judio de mierda", "panchito*", "retrasado mental", "heil hitler", "sieg heil"],
+    "fr": ["négro", "bougnoule*", "bamboula*", "youpin*", "pédé*", "pd", "tapette*", "sale arabe*", "sale juif*", "sale noir*", "heil hitler", "sieg heil", "négros"],
+    "ja": ["チョン", "土人", "支那人", "ホモ野郎", "かたわ", "ガイジ", "朝鮮人は帰れ"]
+  },
+  "sexual": {
+    "en": ["porn*", "pornhub", "onlyfans", "nudes", "send nudes", "blowjob*", "handjob*", "dildo*", "hentai", "cumshot*", "nsfw link", "sex chat", "cumming"],
+    "hu": ["pornó*", "porno*", "szexkép*", "meztelen kép*", "nudit", "pucér kép*", "leszopás*", "faszverés*", "hentai", "onlyfans"],
+    "de": ["porno*", "nacktbild*", "nacktfoto*", "blasen lassen", "sexchat", "hentai", "onlyfans"],
+    "es": ["porno*", "fotos desnud*", "mamada*", "follar*", "hentai", "onlyfans"],
+    "fr": ["porno*", "photo nue", "photos nues", "sucer", "branlette*", "hentai", "onlyfans"],
+    "ja": ["エロ画像", "裸の写真", "ポルノ", "ヘンタイ", "オナニー"]
+  },
+  "scam": {
+    "en": ["free nitro", "nitro for free", "free discord nitro", "steam gift 50", "gift 50$", "gift $50", "free robux", "free vbucks", "free v-bucks", "claim your prize", "double your crypto", "double your bitcoin", "guaranteed profit*", "earn $* a day", "i accidentally reported you", "accidentally reported your account", "leaving cs go skins", "giving away my skins", "whatsapp me", "dm me to earn", "crypto giveaway", "airdrop claim", "connect your wallet"],
+    "hu": ["ingyen nitro*", "ingyenes nitro*", "ingyen discord nitro*", "ingyen robux*", "ingyen v-bucks", "nyertél egy", "véletlenül feljelentettelek", "véletlenül jelentettelek", "napi * ft kereset", "garantált profit*", "duplázd meg a pénzed*", "írj privátban és keress", "ajándék nitro*"],
+    "de": ["gratis nitro", "kostenloses nitro", "gratis robux", "kostenlose robux", "garantierter gewinn*", "verdopple dein*", "versehentlich gemeldet", "schnelles geld verdienen"],
+    "es": ["nitro gratis", "robux gratis", "pavos gratis", "ganancias garantizadas", "duplica tu*", "te reporte por accidente", "te reporté por accidente", "gana dinero facil", "gana dinero fácil"],
+    "fr": ["nitro gratuit*", "robux gratuit*", "vbucks gratuit*", "gains garantis", "doublez vos*", "signalé par erreur", "gagner de l'argent facile*"],
+    "ja": ["無料ニトロ", "nitro無料", "ニトロ無料", "robux無料", "必ず儲かる", "誰でも稼げる", "副業で稼ぐ", "間違えて通報しました"]
+  },
+  "ads": {
+    "en": ["join my server", "join our server", "check out my server", "sub to my channel", "subscribe to my channel", "follow my twitch", "follow me on", "use my code", "cheap boosts", "selling accounts", "buy followers", "check my bio", "link in bio"],
+    "hu": ["gyere a szerveremre", "gyertek a szerveremre", "csatlakozz a szerverem*", "csatlakozzatok a szerver*", "iratkozz fel a csatorn*", "iratkozzatok fel*", "kövess be*", "olcsó boost*", "eladó fiók*", "fiók eladó", "link a bioban"],
+    "de": ["komm auf meinen server", "join meinen server", "abonniert meinen kanal", "abonniere meinen kanal", "folgt mir auf", "nutzt meinen code", "accounts zu verkaufen", "link in der bio"],
+    "es": ["unete a mi servidor", "únete a mi servidor", "suscribete a mi canal", "suscríbete a mi canal", "sigueme en", "sígueme en", "usa mi codigo", "vendo cuenta*", "link en mi bio"],
+    "fr": ["rejoins mon serveur", "rejoignez mon serveur", "abonne toi à ma chaîne", "abonnez vous à ma chaîne", "suis moi sur", "utilise mon code", "vends compte*", "lien en bio"],
+    "ja": ["私のサーバーに参加", "うちのサーバーに来て", "チャンネル登録お願い", "フォローお願いします", "アカウント売ります", "相互フォロー"]
+  }
+}

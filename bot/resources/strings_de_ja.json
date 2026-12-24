@@ -1,0 +1,130 @@
+{
+"setup_title": {
+"de": "⚙️ Server-Einrichtung",
+"ja": "⚙️ サーバー設定"
+},
+"setup_intro": {
+"de": "Willkommen bei der Einrichtung!\n\nWähle unten ein Modul, um Kanäle, Rollen und Funktionen festzulegen.",
+"ja": "設定へようこそ！\n\n下からモジュールを選んで、チャンネル、ロール、機能を設定してください。"
+},
+"no_money": {
+"de": "❌ Du hast nicht genug Geld! Geldbörse: **{wallet:,}** 🪙",
+"ja": "❌ お金が足りません！財布：**{wallet:,}** 🪙"
+},
+"cooldown": {
+"de": "⏳ Warte noch **{s}** Sekunden!",
+"ja": "⏳ あと **{s}** 秒お待ちください！"
+},
+"lang_set": {
+"de": "✅ Sprache des Servers: **{language_name}**",
+"ja": "✅ サーバーの言語：**{language_name}**"
+},
+"hunt_title": {
+"de": "🌿 Im Wald",
+"ja": "🌿 森の中"
+},
+"hunt_caught": {
+"de": "**{user}** hat getroffen:",
+"ja": "**{user}** が出会った動物："
+},
+"zoo_title": {
+"de": "🦁 Zoo von {name}",
+"ja": "🦁 {name} の動物園"
+},
+"zoo_empty": {
+"de": "Noch leer. Probier `/eco explore`",
+"ja": "まだ空です。`/eco explore` を試してください"
+},
+"zoo_points": {
+"de": "Zoo-Punkte: **{points:,}**",
+"ja": "動物園ポイント：**{points:,}**"
+},
+"sell_done": {
+"de": "💰 **{count:,}** Tiere für **{amount:,}** 🪙 verkauft.",
+"ja": "💰 **{count:,}** 匹を **{amount:,}** 🪙 で売りました。"
+},
+"sell_none": {
+"de": "Von dieser Seltenheit gibt es nichts zu verkaufen.",
+"ja": "そのレア度の動物はいません。"
+},
+"img_no_media": {
+"de": "❌ Bitte gib ein Bild an (PNG, JPEG, WebP oder GIF).",
+"ja": "❌ 画像を指定してください（PNG、JPEG、WebP、GIF）。"
+},
+"img_no_text": {
+"de": "❌ Bitte gib einen Text an.",
+"ja": "❌ テキストを入力してください。"
+},
+"img_unrenderable_text": {
+"de": "❌ Die Schrift kann keines der Zeichen darstellen. Nimm Text statt nur Emojis.",
+"ja": "❌ このフォントでは文字を表示できません。絵文字だけでなく文字も入れてください。"
+},
+"img_too_large": {
+"de": "⚠️ Das Bild ist zu groß (max. {mb} MB, {side}×{side} px).",
+"ja": "⚠️ 画像が大きすぎます（最大{mb}MB、{side}×{side}px）。"
+},
+"img_too_many_frames": {
+"de": "⚠️ Die Animation hat zu viele Bilder (max. {max}).",
+"ja": "⚠️ フレームが多すぎます（最大{max}）。"
+},
+"img_output_large": {
+"de": "⚠️ Das Ergebnis ist zu groß zum Hochladen. Nimm ein kleineres Bild.",
+"ja": "⚠️ 結果が大きすぎます。小さい画像を試してください。"
+},
+"img_invalid": {
+"de": "❌ Die Datei ist beschädigt oder kein gültiges Bild.",
+"ja": "❌ ファイルが壊れているか、画像ではありません。"
+},
+"img_unsupported": {
+"de": "❌ Dateityp nicht unterstützt. (PNG, JPEG, WebP oder GIF)",
+"ja": "❌ 対応していない形式です。（PNG、JPEG、WebP、GIF）"
+},
+"img_download_err": {
+"de": "❌ Das Bild konnte nicht geladen werden.",
+"ja": "❌ 画像をダウンロードできませんでした。"
+},
+"img_invalid_url": {
+"de": "❌ Bitte nutze einen gültigen, öffentlichen https://-Bildlink.",
+"ja": "❌ 有効な公開 https:// 画像リンクを使ってください。"
+},
+"img_timeout": {
+"de": "⚠️ Die Bildbearbeitung hat zu lange gedauert.",
+"ja": "⚠️ 画像処理に時間がかかりすぎました。"
+},
+"img_busy": {
+"de": "⏳ Es laufen zu viele Bildaufträge. Versuch es gleich noch einmal.",
+"ja": "⏳ 処理が混み合っています。少し後に試してください。"
+},
+"img_running": {
+"de": "⏳ Du hast schon einen laufenden Bildauftrag.",
+"ja": "⏳ すでに処理中の画像があります。"
+},
+"img_no_attach": {
+"de": "❌ Ich brauche in diesem Kanal **Dateien anhängen**.",
+"ja": "❌ このチャンネルで **ファイルを添付** の権限が必要です。"
+},
+"img_generic_err": {
+"de": "❌ Die Bildbearbeitung ist unerwartet fehlgeschlagen.",
+"ja": "❌ 予期しないエラーで画像処理に失敗しました。"
+},
+"img_only_animated": {
+"de": "⚠️ Dieser Befehl braucht ein animiertes GIF oder WebP.",
+"ja": "⚠️ アニメーションGIFまたはWebPが必要です。"
+},
+"img_invalid_option": {
+"de": "❌ Ungültige Effekt-Einstellung. Nutze den erlaubten Bereich.",
+"ja": "❌ 効果の設定が無効です。許可された範囲で指定してください。"
+},
+"img_user": {
+"de": "Benutzer",
+"ja": "ユーザー"
+},
+"img_role": {
+"de": "Rolle",
+"ja": "ロール"
+},
+"img_channel": {
+"de": "Kanal",
+"ja": "チャンネル"
+}
+}

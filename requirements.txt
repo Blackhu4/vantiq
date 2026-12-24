@@ -1,0 +1,16 @@
+discord.py[voice]>=2.4.0,<3.0.0
+PyNaCl>=1.5.0
+davey>=0.1.6
+yt-dlp[default,curl-cffi]>=2025.11.12  # music and /download; update it when a site stops working: pip install -U "yt-dlp[default,curl-cffi]"
+deno>=2.3  # yt-dlp needs it for YouTube
+aiosqlite>=0.20.0
+python-dotenv>=1.0.1
+aiohttp>=3.9.5
+certifi>=2024.0.0
+truststore>=0.9.0
+aiortc>=1.9.0
+Pillow>=10.1.0
+tzdata>=2024.1  # time zones for birthdays on Windows
+# Only for DATABASE_URL (remove the # of the one you use):
+# pymongo>=4.6
+# redis>=5.0
