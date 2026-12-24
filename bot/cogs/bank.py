@@ -31,6 +31,7 @@ TEXT = speaker({
     "amount": ("Write a number, or `all`.", "Írj egy számot, vagy azt, hogy `all`.", "Schreibe eine Zahl oder `all`.", "数字または `all` を入力してください。"),
     "wait": ("You can do this again <t:{at}:R>.", "Ezt legközelebb ekkor teheted meg: <t:{at}:R>.", "Das geht wieder <t:{at}:R>.", "次に使えるのは <t:{at}:R> です。"),
     "weekly": ("Your weekly reward: **{n:,}** 🪙", "A heti jutalmad: **{n:,}** 🪙", "Deine Wochenbelohnung: **{n:,}** 🪙", "ウィークリー報酬：**{n:,}** 🪙"),
+    "monthly": ("Your monthly reward: **{n:,}** 🪙", "A havi jutalmad: **{n:,}** 🪙", "Deine Monatsbelohnung: **{n:,}** 🪙", "マンスリー報酬：**{n:,}** 🪙"),
     "busk_yes": ("People liked your song. You got **{n}** 🪙.", "Tetszett a dalod az embereknek. Kaptál **{n}** 🪙-t.", "Dein Lied hat den Leuten gefallen. Du bekommst **{n}** 🪙.", "演奏が好評で **{n}** 🪙 もらいました。"),
     "busk_no": ("It rained and nobody stopped to listen.", "Esett az eső, senki sem állt meg meghallgatni.", "Es hat geregnet und niemand blieb stehen.", "雨が降って誰も立ち止まりませんでした。"),
     "prank_off": ("Pranks are switched off on this server.", "A csínytevés ki van kapcsolva ezen a szerveren.", "Streiche sind auf diesem Server ausgeschaltet.", "このサーバーではいたずらは無効です。"),
@@ -162,6 +163,11 @@ class BankCog(commands.Cog, name="Bank"):
     async def weekly(self, interaction: discord.Interaction) -> None:
         await self._reward(interaction, "weekly", 1200, 2000)
 
+    @app_commands.command(name="monthly", description="Your monthly reward.")
+    @app_commands.guild_only()
+    async def monthly(self, interaction: discord.Interaction) -> None:
+        await self._reward(interaction, "monthly", 12_000, 18_000)
+
     @app_commands.command(name="busk", description="Play street music for a few coins.")
     @app_commands.guild_only()
     async def busk(self, interaction: discord.Interaction) -> None:
@@ -218,7 +224,7 @@ class BankCog(commands.Cog, name="Bank"):
         now, data = time.time(), await eco.state(db, gid, uid)
         row = await db.fetch_one("SELECT last_daily, last_work FROM economy WHERE guild_id = ? AND user_id = ?", (gid, uid)) or {}
         rows = [("daily", max(0, (row.get("last_daily") or 0) + 86400 - now)), ("work", max(0, (row.get("last_work") or 0) + 3600 - now))]
-        rows += [(k, eco.wait(data, k, now)) for k in ("weekly", "busk", "prank")]
+        rows += [(k, eco.wait(data, k, now)) for k in ("weekly", "monthly", "busk", "prank")]
         await self.say(interaction, "\n".join(f"`/eco {k}` - " + (f"<t:{int(now + left)}:R>" if left > 0 else f"**{TEXT(lang, 'ready')}**") for k, left in rows), title=TEXT(lang, "cooldowns"))
 
     @app_commands.command(name="quests", description="Three small tasks every day, with rewards.")

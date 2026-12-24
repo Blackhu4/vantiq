@@ -122,6 +122,8 @@ class CommunityBot(commands.AutoShardedBot):
             tree_cls=GuildCommandTree,
             intents=intents,
             help_command=None,  # We implement custom /help slash command
+            # Nothing the bot repeats can ping a whole server. Messages that are meant to (alerts, giveaways…) say so themselves.
+            allowed_mentions=discord.AllowedMentions(everyone=False, roles=False, users=True, replied_user=True),
         )
 
         self.db = Database(Config.DATABASE_PATH, Config.DATABASE_URL, Config.DATABASE_NAME)

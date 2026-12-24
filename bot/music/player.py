@@ -708,16 +708,38 @@ class GuildMusicPlayer:
         """Backward-compatible alias for cancel_inactivity_timer."""
         self.cancel_inactivity_timer("legacy _cancel_inactivity call")
 
+    async def _stay_247(self) -> bool:
+        """True when 24/7 is switched on."""
+        try:
+            settings = await self.bot.db.get_music_settings(self.guild_id)
+            return bool(settings.get("stay_247"))
+        except Exception:  # DB hiccup must never keep a bot stuck in voice
+            return False
+
     def alone(self) -> bool:
         """No human left in the bot's voice channel."""
         channel = getattr(self.voice_client, "channel", None)
         return channel is not None and not any(not m.bot for m in getattr(channel, "members", ()))
+
+    async def stay_mode_changed(self, enabled: bool) -> bool:
+        """24/7 was switched. Off + nothing to play (or nobody listening): leave right away. True when it left."""
+        if enabled or not self.voice_client or not self.voice_client.is_connected():
+            return False
+        if self.alone() or not (self.is_playing or self.is_paused or self.current_track or self.queue):
+            await self.disconnect()
+            return True
+        return False
 
     async def _inactivity_worker(self, gen: int) -> None:
         """Worker task that waits for inactivity timeout and disconnects."""
         current = asyncio.current_task()
         try:
             await asyncio.sleep(INACTIVITY_TIMEOUT_SECONDS)
+            # 24/7 keeps the bot in the channel. Ask again every round: when the mode is
+            # switched off the bot must leave without waiting for a new song or a restart.
+            while await self._stay_247():
+                await asyncio.sleep(INACTIVITY_TIMEOUT_SECONDS)
+
             # 1. Task identity & race condition validation
             if gen != self._inactivity_generation:
                 return

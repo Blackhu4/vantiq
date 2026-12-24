@@ -33,6 +33,7 @@ from urllib.parse import quote, urlparse
 
 import aiohttp
 
+from bot.services import webdata
 from config import Config
 
 logger = logging.getLogger("bot.streams")
@@ -521,8 +522,9 @@ class StreamFetcher:
                         cookies: dict[str, str] | None = None, untrusted: bool = False) -> str:
         if untrusted:
             await _public_host(url)
+        own = webdata.session() if untrusted else None   # looks every address up itself and refuses internal ones
         try:
-            async with self._session().get(url, headers={"User-Agent": BROWSER_UA, **(headers or {})},
+            async with (own or self._session()).get(url, headers={"User-Agent": BROWSER_UA, **(headers or {})},
                                            cookies=cookies, timeout=TIMEOUT,
                                            allow_redirects=not untrusted) as resp:
                 if resp.status == 404:
@@ -534,6 +536,9 @@ class StreamFetcher:
                 return (await _read(resp)).decode("utf-8", "replace")
         except (aiohttp.ClientError, asyncio.TimeoutError) as exc:
             raise StreamError("A platform nem érhető el.") from exc
+        finally:
+            if own is not None:
+                await own.close()
 
     async def _get_json(self, url: str, **kwargs: Any) -> dict[str, Any]:
         text = await self._get_text(url, **kwargs)

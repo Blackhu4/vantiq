@@ -1638,64 +1638,16 @@
 "AutoModの禁止ワード"
 ],
 [
-"200 szó",
-"200 words",
-"200 Wörter",
-"200 語"
-],
-[
-"25 szó",
-"25 words",
-"25 Wörter",
-"25 語"
-],
-[
 "Szerver mentések",
 "Server backups",
 "Server-Backups",
 "サーバーのバックアップ"
 ],
 [
-"50 mentés",
-"50 backups",
-"50 Backups",
-"バックアップ 50 件"
-],
-[
-"5 mentés",
-"5 backups",
-"5 Backups",
-"バックアップ 5 件"
-],
-[
 "Közösségi értesítők",
 "Social notifications",
 "Social-Benachrichtigungen",
 "ソーシャル通知"
-],
-[
-"30 értesítő",
-"30 alerts",
-"30 Benachrichtigungen",
-"通知 30 件"
-],
-[
-"5 értesítő",
-"5 alerts",
-"5 Benachrichtigungen",
-"通知 5 件"
-],
-[
-"20 csatorna",
-"20 channels",
-"20 Kanäle",
-"チャンネル 20 個"
-],
-[
-"5 csatorna",
-"5 channels",
-"5 Kanäle",
-"チャンネル 5 個"
 ],
 [
 "Saját bot profil",
@@ -1710,34 +1662,10 @@
 "チケットフォームの質問"
 ],
 [
-"5 kérdés kategóriánként",
-"5 questions per category",
-"5 Fragen pro Kategorie",
-"カテゴリごとに5問"
-],
-[
-"3 kérdés kategóriánként",
-"3 questions per category",
-"3 Fragen pro Kategorie",
-"カテゴリごとに3問"
-],
-[
 "Nyitott jegyek tagonként",
 "Open tickets per member",
 "Offene Tickets pro Mitglied",
 "メンバーごとのチケット数"
-],
-[
-"legfeljebb 10",
-"at most 10",
-"höchstens 10",
-"最大10"
-],
-[
-"legfeljebb 2",
-"at most 2",
-"höchstens 2",
-"最大2"
 ],
 [
 "Jegyek automatikus lezárása",
@@ -2676,10 +2604,10 @@
 "使えないロール"
 ],
 [
-"A rangnak a bot legmagasabb rangja alatt kell lennie.",
-"The role must be below the bot's highest role.",
-"Die Rolle muss unter der höchsten Rolle des Bots stehen.",
-"Botの最上位ロールより下のロールを選んでください。"
+"A rangnak a bot és a te legmagasabb rangod alatt kell lennie.",
+"The role must be below the bot's and your own highest role.",
+"Die Rolle muss unter der höchsten Rolle des Bots und deiner eigenen liegen.",
+"ロールはボットとあなた自身の最上位ロールより下である必要があります。"
 ],
 [
 "Születésnapok beállítva",
@@ -10404,22 +10332,10 @@
 "@{role}：モデレーター権限があるため、自動では付与できません。"
 ],
 [
-"12 parancs",
-"12 commands",
-"12 Befehle",
-"12 個"
-],
-[
 "15-25 XP üzenetenként",
 "15-25 XP per message",
 "15-25 XP pro Nachricht",
 "1メッセージ 15-25 XP"
-],
-[
-"3 parancs",
-"3 commands",
-"3 Befehle",
-"3 個"
 ],
 [
 "3 perc csend után kilép",
@@ -10432,18 +10348,6 @@
 "30-50 XP per message",
 "30-50 XP pro Nachricht",
 "1メッセージ 30-50 XP"
-],
-[
-"5 rang",
-"5 roles",
-"5 Rollen",
-"5 ロール"
-],
-[
-"50 rang",
-"50 roles",
-"50 Rollen",
-"50 ロール"
 ],
 [
 "7,5 mp várakozás, és eggyel több állat",
@@ -10518,18 +10422,6 @@
 "サーバーアドレスではありません。例：play.example.com"
 ],
 [
-"Havi jutalom, és dupla érme hetente",
-"A monthly reward, and double coins every week",
-"Eine Monatsbelohnung und jede Woche doppelte Münzen",
-"マンスリー報酬と、毎週2倍のコイン"
-],
-[
-"Havi és dupla heti jutalom",
-"Monthly and double weekly reward",
-"Monats- und doppelte Wochenbelohnung",
-"マンスリー報酬とウィークリー2倍"
-],
-[
 "Heti jutalom",
 "Weekly reward",
 "Wochenbelohnung",
@@ -10578,12 +10470,6 @@
 "1日20勝まで、コイン2倍"
 ],
 [
-"Nincs felső határ",
-"No upper limit",
-"Keine Obergrenze",
-"上限なし"
-],
-[
 "Nyereség a játékokból",
 "Coins from games",
 "Münzen aus Spielen",
@@ -10618,12 +10504,6 @@
 "Choose a channel where the bot may send messages and embeds.",
 "Wähle einen Kanal, in dem der Bot Nachrichten und Embeds senden darf.",
 "ボットがメッセージと埋め込みを送れるチャンネルを選んでください。"
-],
-[
-"legfeljebb 50 000 érme",
-"up to 50,000 coins",
-"höchstens 50.000 Münzen",
-"最大 50,000 コイン"
 ],
 [
 "Írj választ a parancshoz.",
@@ -10708,5 +10588,107 @@
 "Exploring the forest",
 "Den Wald erkunden",
 "森の探索"
+],
+[
+"❌ A saját jelentkezésedről nem dönthetsz.",
+"❌ You can't decide about your own application.",
+"❌ Du kannst nicht über deine eigene Bewerbung entscheiden.",
+"❌ 自分の応募を自分で判断することはできません。"
+],
+[
+"{n} parancs",
+"{n} commands",
+"{n} Befehle",
+"コマンド {n} 個"
+],
+[
+"{n} mentés",
+"{n} backups",
+"{n} Backups",
+"バックアップ {n} 個"
+],
+[
+"{n} szó",
+"{n} words",
+"{n} Wörter",
+"{n} 語"
+],
+[
+"{n} értesítő",
+"{n} alerts",
+"{n} Benachrichtigungen",
+"通知 {n} 件"
+],
+[
+"{n} csatorna",
+"{n} channels",
+"{n} Kanäle",
+"{n} チャンネル"
+],
+[
+"{n} kérdés kategóriánként",
+"{n} questions per category",
+"{n} Fragen pro Kategorie",
+"カテゴリーごとに {n} 問"
+],
+[
+"legfeljebb {n}",
+"up to {n}",
+"bis zu {n}",
+"最大 {n}"
+],
+[
+"legfeljebb {n} érme",
+"up to {n} coins",
+"bis zu {n} Münzen",
+"最大 {n} コイン"
+],
+[
+"{n} rang",
+"{n} roles",
+"{n} Rollen",
+"ロール {n} 個"
+],
+[
+"{n} beállítás",
+"{n} setups",
+"{n} Einstellungen",
+"設定 {n} 件"
+],
+[
+"Hírek beállításai",
+"News setups",
+"News-Einstellungen",
+"ニュースの設定"
+],
+[
+"Havi jutalom",
+"Monthly reward",
+"Monatsbelohnung",
+"マンスリー報酬"
+],
+[
+"12 000-18 000 érme havonta",
+"12,000-18,000 coins a month",
+"12.000-18.000 Münzen im Monat",
+"毎月 12,000〜18,000 コイン"
+],
+[
+"Dupla heti jutalom",
+"Double weekly reward",
+"Doppelte Wochenbelohnung",
+"ウィークリー報酬2倍"
+],
+[
+"Dupla érme hetente",
+"Double coins every week",
+"Jede Woche doppelte Münzen",
+"毎週コイン2倍"
+],
+[
+"Tét az érmés játékokban",
+"Coins per game",
+"Münzen pro Spiel",
+"1ゲームのコイン数"
 ]
 ]

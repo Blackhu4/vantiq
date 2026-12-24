@@ -13,7 +13,6 @@ from typing import Any
 
 import discord
 
-from config import Config
 
 logger = logging.getLogger("bot.backups")
 
@@ -21,10 +20,6 @@ VERSION = 1
 MAX_BANS = 1000
 # guild_id -> {"done": int, "total": int, "label": str, "finished": bool, "error": str | None}
 RESTORES: dict[int, dict[str, Any]] = {}
-
-
-def limit() -> int:
-    return Config.MAX_BACKUPS
 
 
 def _overwrites(channel: discord.abc.GuildChannel) -> list[dict[str, Any]]:

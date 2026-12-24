@@ -17,7 +17,7 @@ from typing import Any
 from weakref import WeakValueDictionary
 
 BANK_BASE, BANK_TOP = 5_000, 12
-COOLDOWNS = {"weekly": 7 * 86400, "busk": 300, "prank": 2 * 3600, "pranked": 3600}
+COOLDOWNS = {"weekly": 7 * 86400, "monthly": 30 * 86400, "busk": 300, "prank": 2 * 3600, "pranked": 3600}
 STREAK_BONUS, STREAK_TOP = 25, 14
 
 # key: (icon emoji, price, income per hour, names en / hu / de / ja)

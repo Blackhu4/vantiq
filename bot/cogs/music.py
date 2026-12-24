@@ -473,6 +473,24 @@ class MusicCog(commands.Cog, name="Zene"):
         state_str = "Bekapcsolva ✅" if player.autoplay else "Kikapcsolva ❌"
         await interaction.response.send_message(f"📻 Autoplay mód: **{state_str}**")
 
+    @app_commands.command(name="247", description="24/7 mód: a bot akkor is bent marad, ha üres a sor.")
+    @app_commands.default_permissions(manage_guild=True)
+    @app_commands.guild_only()
+    async def stay_247_cmd(self, interaction: discord.Interaction) -> None:
+        assert interaction.guild is not None
+        settings = await self.bot.db.get_music_settings(interaction.guild.id)
+        enabled = not settings.get("stay_247")
+        await self.bot.db.update_music_settings(interaction.guild.id, {"stay_247": int(enabled)})
+        text = f"🌙 24/7 mód: **{'Bekapcsolva ✅' if enabled else 'Kikapcsolva ❌'}**"
+        if await self.apply_stay_mode(interaction.guild.id, enabled):
+            text += "\nNem szólt zene, ezért kiléptem a hangcsatornából."
+        await interaction.response.send_message(text)
+
+    async def apply_stay_mode(self, guild_id: int, enabled: bool) -> bool:
+        """Stops a running wait when the mode is switched off."""
+        player = self._players.get(guild_id)
+        return bool(player) and await player.stay_mode_changed(enabled)
+
     # =========================================================================
     # VOICE STATE EVENTS
     # =========================================================================

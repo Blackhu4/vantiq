@@ -456,8 +456,9 @@ class ArcadeCog(commands.Cog, name="Minijátékok"):
         lang = await db.get_language(gid)
         left = COOLDOWN - (time.monotonic() - self._last.get(uid, -COOLDOWN))
         problem = TEXT(lang, "wait", s=f"{left:.1f}") if left > 0 else ""
-        if not problem and coins and not MIN_COINS <= coins <= MAX_COINS:
-            problem = TEXT(lang, "maximum", low=MIN_COINS, high=MAX_COINS)
+        if not problem and coins:
+            if not MIN_COINS <= coins <= MAX_COINS:
+                problem = TEXT(lang, "maximum", low=MIN_COINS, high=MAX_COINS)
         if not problem and coins and not await db.spend(gid, uid, coins):
             problem = TEXT(lang, "poor", n=await db.wallet(gid, uid))
         if problem:

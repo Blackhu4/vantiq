@@ -951,6 +951,7 @@ class Database:
             "daily_user_stats": {"xp": "INTEGER DEFAULT 0", "wins": "INTEGER DEFAULT 0"},
             "giveaways": {"options": "TEXT DEFAULT '{}'"},
             "shop_items": {"stock": "INTEGER NOT NULL DEFAULT -1", "max_each": "INTEGER NOT NULL DEFAULT 0", "active": "INTEGER NOT NULL DEFAULT 1"},
+            "arcade_stats": {"wagered": "INTEGER DEFAULT 0", "profit": "INTEGER DEFAULT 0", "biggest_win": "INTEGER DEFAULT 0"},   # an early 1.8.0 came without them
         }
         for table, cols in migrations.items():
             async with self._conn.execute(f"PRAGMA table_info({table})") as cur:

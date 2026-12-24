@@ -18,6 +18,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageOps
 from bot.services import board_image as bi
 from bot.services import webdata
 
+Image.MAX_IMAGE_PIXELS = 40_000_000   # a small file can unpack to a gigantic picture; Pillow refuses twice this size
 logger = logging.getLogger("bot.cards")
 FORMATS = ("embed", "text", "image")
 # Every kind of message has its own picture: style, colour and background.

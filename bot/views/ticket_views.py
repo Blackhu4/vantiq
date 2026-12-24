@@ -596,7 +596,8 @@ async def _handle_ticket_creation_locked(interaction: discord.Interaction, categ
                                  (json.dumps(answers, ensure_ascii=False), channel.id))
         welcome.set_footer(text=f"Ticket ID: #{ticket_id} • {category_name}")
         await channel.send(content=user.mention + (f" <@&{staff_role_id}>" if staff else ""),
-                           embed=welcome, view=TicketControlView(lang))
+                           embed=welcome, view=TicketControlView(lang),
+                           allowed_mentions=discord.AllowedMentions(everyone=False, users=True, roles=True))
     except Exception:
         # Avoid untracked private support channels on seed failure.
         try:

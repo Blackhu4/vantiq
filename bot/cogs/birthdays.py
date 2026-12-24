@@ -242,11 +242,12 @@ class BirthdaysCog(commands.Cog, name="Születésnapok"):
                 ephemeral=True)
             return
         me = interaction.guild.me
-        if role is not None and (role.managed or role.is_default() or role >= me.top_role):
+        above = role is not None and interaction.guild.owner_id != interaction.user.id and role >= getattr(interaction.user, "top_role", me.top_role)
+        if role is not None and (above or role.managed or role.is_default() or role >= me.top_role):
             await interaction.response.send_message(embed=error_embed(
                 "Nem használható rang" if lang == "hu" else "Unusable role",
-                "A rangnak a bot legmagasabb rangja alatt kell lennie." if lang == "hu"
-                else "The role must be below the bot's highest role."), ephemeral=True)
+                "A rangnak a bot és a te legmagasabb rangod alatt kell lennie." if lang == "hu"
+                else "The role must be below the bot's and your own highest role."), ephemeral=True)
             return
         updates: dict[str, Any] = {"enabled": int(enabled), "channel_id": channel.id,
                                    "role_id": role.id if role else None}

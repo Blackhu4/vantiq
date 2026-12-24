@@ -27,7 +27,7 @@ class BackupsCog(commands.Cog, name="Backups"):
     async def create(self, interaction: discord.Interaction, name: str | None = None) -> None:
         guild = interaction.guild
         assert guild is not None
-        limit = backups.limit()
+        limit = Config.MAX_BACKUPS
         if len(await backups.list_for(self.bot, guild.id)) >= limit:
             await interaction.response.send_message(embed=error_embed(
                 "Elérted a limitet", f"Legfeljebb **{limit}** mentés tárolható. Törölj egyet (`/backup delete`)."), ephemeral=True)
