@@ -18,6 +18,7 @@ from discord import app_commands
 
 from bot.core.command_catalog import DESCRIPTIONS as SHORT, DEVELOPER_NAMES
 from bot.core.command_descriptions import DESCRIPTIONS
+from bot.core.features import FeatureStates
 from bot.core import everywhere
 from bot.core.i18n import meta_text
 from bot.core.reply_language import table, translate
@@ -101,10 +102,28 @@ class CommandLanguages:
         self._tasks: set[asyncio.Task] = set()
 
     def base(self) -> list[dict[str, Any]]:
+        """Every command as Discord gets it, without those of a feature that the bot owner switched off."""
         if self._base is None:
-            tree: app_commands.CommandTree = self.bot.tree
-            self._base = [c.to_dict(tree) for c in tree.get_commands()]
-        return self._base
+            self._base = [c.to_dict(self.bot.tree) for c in self.bot.tree.get_commands()]
+        states = getattr(self.bot, "features", None)
+        hidden = states.hidden_cogs() if isinstance(states, FeatureStates) else set()
+        if not hidden:
+            return self._base
+        gone = {c.qualified_name for c in self.bot.tree.walk_commands() if isinstance(c, app_commands.Command) and getattr(c.binding, "qualified_name", None) in hidden}
+        coinless = not states.on("arcade")   # /game twentyone stays, but without its option for coins
+
+        def keep(item: dict[str, Any], path: str = "") -> dict[str, Any] | None:
+            name = f"{path} {item['name']}".strip()
+            if name in gone:
+                return None
+            options = item.get("options") or []
+            if name == "game twentyone" and coinless:
+                return {**item, "options": [o for o in options if o["name"] != "coins"]}
+            if not any(o.get("type") in (1, 2) for o in options):
+                return item
+            left = [o for o in (keep(o, name) for o in options) if o]
+            return {**item, "options": left} if left else None
+        return [c for c in map(keep, self._base) if c]
 
     def payload(self, lang: str, open_to_all: bool = False) -> list[dict[str, Any]]:
         """``open_to_all``: this server uses fake permissions, so the bot itself checks who may use a command."""

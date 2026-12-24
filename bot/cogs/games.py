@@ -21,6 +21,7 @@ from discord.ext import commands
 from discord.ui import Button, Modal, TextInput, View
 
 from bot.core.bot import CommunityBot
+from bot.core.features import running
 from bot.core.reply_language import literal
 from bot.core.texts import speaker
 from bot.services import extras, guess, mini_games as mg
@@ -666,7 +667,7 @@ class GamesCog(commands.Cog, name="Játékok"):
         if arcade is None:
             await interaction.response.send_message("⚠️ Module unavailable.", ephemeral=True)
             return
-        await arcade.twentyone(interaction, coins or 0)
+        await arcade.twentyone(interaction, (coins or 0) if running(self.bot, "arcade") else 0)
 
     @game.command(name="8ball", description="Ask the magic ball a yes or no question.")
     @app_commands.describe(question="Your question")

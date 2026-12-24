@@ -16,17 +16,17 @@ logger = logging.getLogger("bot.commands")
 
 # new group -> description, permission that Discord asks for (None = everybody sees it)
 GROUPS: dict[str, tuple[str, discord.Permissions | None]] = {
-    "eco": ("Coins, bank, shop, jobs and small games.", None),
+    "eco": ("Coins, bank, shop and jobs.", None),
     "music": ("Volume, loop, 24/7 and more for the player.", None),
     "channel": ("Lock, unlock and slow down channels.", discord.Permissions(manage_channels=True)),
     "alerts": ("Live streams, new videos, free games and news in your channels.", None),
     "mod": ("More tools for moderators.", discord.Permissions(moderate_members=True)),
 }
-# old name -> new name. A group (arcade, economy) moves with everything in it.
+# old name -> new name. A group (economy) moves with everything in it.
 MOVES: dict[str, str] = {
     "balance": "eco balance", "daily": "eco daily", "work": "eco work", "pay": "eco pay", "shop": "eco shop", "buy": "eco buy", "inventory": "eco inventory",
     "bank": "eco bank", "business": "eco business", "weekly": "eco weekly", "monthly": "eco monthly", "busk": "eco busk", "prank": "eco prank", "cooldowns": "eco cooldowns", "quests": "eco quests",
-    "explore": "eco explore", "zoo": "eco zoo", "sell": "eco sell", "arcade": "eco games", "economy": "eco admin",
+    "explore": "eco explore", "zoo": "eco zoo", "sell": "eco sell", "economy": "eco admin",
     "previous": "music previous", "seek": "music seek", "volume": "music volume", "loop": "music loop", "autoplay": "music autoplay", "247": "music 247", "leave": "music leave",
     "lock": "channel lock", "unlock": "channel unlock", "slowmode": "channel slowmode",
     "hide": "channel hide", "show": "channel show", "lockall": "channel lockall",
@@ -38,7 +38,8 @@ MOVES: dict[str, str] = {
 # Commands that got another name in the code itself; only for old settings and links.
 RENAMED_1_4: dict[str, str] = {
     **MOVES, "beg": "eco busk", "eco beg": "eco busk", "rob": "eco prank", "eco rob": "eco prank", "hunt": "eco explore", "eco hunt": "eco explore", "game blackjack": "game twentyone",
-    **{f"{g} {old}": f"eco games {new}" for g in ("eco games", "casino") for old, new in (("blackjack", "twentyone"), ("mines", "treasure"), ("crash", "rocket"), ("slots", "reels"), ("roulette", "wheel"))}, "casino": "eco games",
+    "eco games": "arcade",   # its own command since 1.10.0, so /eco holds nothing with a stake
+    **{f"{g} {old}": f"arcade {new}" for g in ("eco games", "casino") for old, new in (("blackjack", "twentyone"), ("mines", "treasure"), ("crash", "rocket"), ("slots", "reels"), ("roulette", "wheel"))}, "casino": "arcade",
     "audio earrape": "audio distorted", "botinfo": "about", "config": "setup", "lookup github": "github", "lookup steam": "steam", "lookup fortnite": "fortnite", "lookup lastfm": "lastfm", "lookup hypixel user": "minecraft hypixel",
     "lookup hypixel": "minecraft hypixel", "lookup convert": "currency convert", "lookup crypto": "currency crypto",
     **{f"fun {n}": f"roleplay {n}" for n in ("kiss", "hug", "pat", "cuddle", "slap", "bite", "poke", "highfive", "wave", "dance", "tickle", "punch", "marry", "divorce", "marriage")},

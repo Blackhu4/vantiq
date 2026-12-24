@@ -606,7 +606,7 @@ class Database:
             """,
             "CREATE INDEX IF NOT EXISTS idx_voice_sessions_act ON voice_sessions(guild_id, user_id, is_active);",
             "CREATE INDEX IF NOT EXISTS idx_voice_sessions_chan ON voice_sessions(guild_id, channel_id);",
-            # 29. Statistics of the small games (/eco games)
+            # 29. Statistics of the small games (/arcade)
             """
             CREATE TABLE IF NOT EXISTS arcade_stats (
                 guild_id INTEGER NOT NULL,
@@ -984,9 +984,10 @@ class Database:
             await self._conn.execute("INSERT INTO bot_state (name, data) VALUES ('commands_1_1', '1')")
 
         # 1.4.0: commands moved into groups; switched-off commands keep their state under the new name.
+        # 1.10.0: /eco games is /arcade.
         # 1.7.0: /social, /gamenews and the new /news became /alerts.
         import json
-        for mark in ("commands_1_4", "commands_1_7", "commands_1_8"):
+        for mark in ("commands_1_4", "commands_1_7", "commands_1_8", "commands_1_10"):
             async with self._conn.execute("SELECT 1 FROM bot_state WHERE name = ?", (mark,)) as cur:
                 if await cur.fetchone():
                     continue
@@ -996,6 +997,8 @@ class Database:
             for row in rows:
                 try:
                     names = sorted({new_name(str(n)) for n in json.loads(row[1] or "[]")} - ({"setup", "minecraft"} if mark == "commands_1_4" else set()))
+                    if mark == "commands_1_10" and "eco" in names:   # the coin games were a part of /eco
+                        names = sorted({*names, "arcade"})
                 except (TypeError, ValueError):
                     continue
                 await self._conn.execute("UPDATE guild_settings SET disabled_commands = ? WHERE guild_id = ?", (json.dumps(names), row[0]))

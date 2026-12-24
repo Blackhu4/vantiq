@@ -23,7 +23,7 @@ COMMANDS = {
     "fun", "roleplay", "game", "Quote", "poll", "remind",
     "currency", "define", "text", "tts", "download", "website", "github", "search", "gif", "media", "audio",
     "minecraft", "steam", "fortnite", "lastfm", "nameday today", "nameday find",
-    "eco balance", "eco daily", "eco work", "eco weekly", "eco busk", "eco pay", "eco cooldowns", "eco quests", "eco bank", "eco business", "eco explore", "eco zoo", "eco sell", "eco games",
+    "eco balance", "eco daily", "eco work", "eco weekly", "eco busk", "eco pay", "eco cooldowns", "eco quests", "eco bank", "eco business", "eco explore", "eco zoo", "eco sell", "arcade",
 }
 SERVER_ONLY = {"fun rateserver", "game leaderboard", "game counting", "game wordchain", "audio off", "minecraft status"}
 # Stored data is everybody's right, so these also answer people who only share a server with the bot.

@@ -44,7 +44,7 @@ TEXT = speaker({
     "cooldowns": ("When can you do it again?", "Mikor csinálhatod újra?", "Wann geht es wieder?", "次に使える時間"),
     "ready": ("ready", "kész", "bereit", "使えます"),
     "quests": ("Today's quests", "A mai küldetések", "Heutige Aufgaben", "今日のクエスト"),
-    "q_work": ("Work {n} times", "Dolgozz {n} alkalommal", "Arbeite {n}-mal", "{n} 回働く"), "q_arcade": ("Play {n} games with /eco games", "Játssz {n} játékot: /eco games", "Spiele {n} Spiele mit /eco games", "/eco games で {n} 回遊ぶ"),
+    "q_work": ("Work {n} times", "Dolgozz {n} alkalommal", "Arbeite {n}-mal", "{n} 回働く"), "q_arcade": ("Play {n} games with /arcade", "Játssz {n} játékot: /arcade", "Spiele {n} Spiele mit /arcade", "/arcade で {n} 回遊ぶ"),
     "q_explore": ("Explore the forest {n} times", "Fedezd fel az erdőt {n} alkalommal", "Erkunde den Wald {n}-mal", "森を {n} 回探索する"), "q_daily": ("Take your daily reward", "Vedd át a napi jutalmad", "Hole deine Tagesbelohnung", "デイリー報酬を受け取る"),
     "q_games": ("Win {n} games with /game", "Nyerj {n} játékot: /game", "Gewinne {n} Spiele mit /game", "/game で {n} 回勝つ"), "q_bank": ("Put money into the bank", "Tegyél pénzt a bankba", "Zahle Geld auf die Bank ein", "銀行に預ける"),
     "q_paid": ("You received **{n:,}** 🪙 for finished quests.", "**{n:,}** 🪙 jóváírva a kész küldetésekért.", "Du hast **{n:,}** 🪙 für erledigte Aufgaben bekommen.", "クエスト達成で **{n:,}** 🪙 を獲得しました。"),

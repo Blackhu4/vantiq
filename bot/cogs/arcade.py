@@ -1,4 +1,4 @@
-"""/eco games and /game twentyone: small games with the coins of the server.
+"""/arcade and /game twentyone: small games with the coins of the server.
 
 Most games are played with coins: they leave the wallet before the game starts (``Database.spend`` is atomic, so a double click
 or a crash can't create any), a win pays them back with more, and a lost game costs them. ``reflex`` and ``sequence`` cost
@@ -55,8 +55,8 @@ TEXT = speaker({
     "number": ("The number is **{x}** (1-13). Will the next one be higher or lower?\nPrize now: **{n:,}** 🪙", "A szám: **{x}** (1-13). A következő nagyobb vagy kisebb lesz?\nA nyeremény most: **{n:,}** 🪙",
                "Die Zahl ist **{x}** (1-13). Ist die nächste höher oder tiefer?\nPreis jetzt: **{n:,}** 🪙", "数字は **{x}**（1〜13）。次は大きい？小さい？\n現在の賞品：**{n:,}** 🪙"),
     "next": ("The next number was **{x}**.", "A következő szám: **{x}**.", "Die nächste Zahl war **{x}**.", "次の数字は **{x}** でした。"),
-    "field": ("Find gems and avoid the {m} traps.\nPrize now: **{n:,}** 🪙", "Keress drágaköveket, és kerüld el a {m} csapdát.\nA nyeremény most: **{n:,}** 🪙", "Finde Edelsteine und meide die {m} Fallen.\nPreis jetzt: **{n:,}** 🪙", "宝石を探そう。罠は {m} 個。\n現在の賞品：**{n:,}** 🪙"),
-    "trap": ("That was a trap.", "Ez csapda volt.", "Das war eine Falle.", "罠でした。"),
+    "field": ("Find gems and avoid the {m} stones.\nPrize now: **{n:,}** 🪙", "Keress drágaköveket, és kerüld el a {m} követ.\nA nyeremény most: **{n:,}** 🪙", "Finde Edelsteine und meide die {m} Steine.\nPreis jetzt: **{n:,}** 🪙", "宝石を探そう。石は {m} 個。\n現在の賞品：**{n:,}** 🪙"),
+    "stone": ("That was a stone.", "Ez kő volt.", "Das war ein Stein.", "石でした。"),
     "fly": ("Height: **{km} km** · prize: **{n:,}** 🪙\nLand before the fuel runs out!", "Magasság: **{km} km** · nyeremény: **{n:,}** 🪙\nSzállj le, mielőtt elfogy az üzemanyag!", "Höhe: **{km} km** · Preis: **{n:,}** 🪙\nLande, bevor der Treibstoff ausgeht!", "高度：**{km} km**・賞品：**{n:,}** 🪙\n燃料が切れる前に着陸しよう！"),
     "land": ("Land", "Leszállok", "Landen", "着陸"), "landed": ("You landed safely from **{km} km**.", "Biztonságban leszálltál **{km} km**-ről.", "Du bist aus **{km} km** sicher gelandet.", "**{km} km** から無事に着陸しました。"),
     "empty": ("The fuel ran out at **{km} km**.", "Az üzemanyag **{km} km**-nél elfogyott.", "Der Treibstoff war bei **{km} km** leer.", "**{km} km** で燃料が切れました。"),
@@ -229,19 +229,19 @@ class HigherLower(ArcadeGame):
 class Treasure(ArcadeGame):
     title = "treasure"
 
-    def __init__(self, cog: ArcadeCog, interaction: discord.Interaction, lang: str, coins: int, traps: int = 3) -> None:
+    def __init__(self, cog: ArcadeCog, interaction: discord.Interaction, lang: str, coins: int, stones: int = 3) -> None:
         super().__init__(cog, interaction, lang, coins)
-        self.traps, self.open = set(_rng.sample(range(16), traps)), set()
+        self.stones, self.open = set(_rng.sample(range(16), stones)), set()
 
     def text(self) -> str:
-        return TEXT(self.lang, "field", m=len(self.traps), n=self.prize)
+        return TEXT(self.lang, "field", m=len(self.stones), n=self.prize)
 
     def draw(self) -> None:
         self.clear_items()
         for n in range(16):
             seen = n in self.open or self.over
-            self.add(None if seen else "\u200b", lambda i, n=n: self.dig(i, n), emoji=("🕸️" if n in self.traps else "💎") if seen else None, row=n // 4, off=seen,
-                     style=discord.ButtonStyle.danger if n in self.open and n in self.traps else discord.ButtonStyle.success if n in self.open else discord.ButtonStyle.secondary)
+            self.add(None if seen else "\u200b", lambda i, n=n: self.dig(i, n), emoji=("🪨" if n in self.stones else "💎") if seen else None, row=n // 4, off=seen,
+                     style=discord.ButtonStyle.danger if n in self.open and n in self.stones else discord.ButtonStyle.success if n in self.open else discord.ButtonStyle.secondary)
         if not self.over:
             self.add(TEXT(self.lang, "take", n=self.prize), self.take, style=discord.ButtonStyle.primary, off=not self.open, row=4)
 
@@ -250,11 +250,11 @@ class Treasure(ArcadeGame):
             return
         left = 16 - len(self.open)
         self.open.add(field)
-        if field in self.traps:
-            await self.end(interaction, 0, TEXT(self.lang, "trap"))
+        if field in self.stones:
+            await self.end(interaction, 0, TEXT(self.lang, "stone"))
             return
-        self.factor *= (EDGE if len(self.open) == 1 else 1) * left / (left - len(self.traps))
-        await (self.end(interaction, self.prize, "") if len(self.open) == 16 - len(self.traps) else self.go_on(interaction))
+        self.factor *= (EDGE if len(self.open) == 1 else 1) * left / (left - len(self.stones))
+        await (self.end(interaction, self.prize, "") if len(self.open) == 16 - len(self.stones) else self.go_on(interaction))
 
 
 class Rocket(ArcadeGame):
@@ -549,12 +549,12 @@ class ArcadeCog(commands.Cog, name="Minijátékok"):
         if lang is not None:
             await HigherLower(self, interaction, lang, coins).begin()
 
-    @arcade.command(name="treasure", description="Find the gems and avoid the traps. Take the prize whenever you want.")
-    @app_commands.describe(coins="How many coins do you play with?", traps="How many of the 16 fields hide a trap? More traps, bigger prizes")
-    async def treasure(self, interaction: discord.Interaction, coins: Coins, traps: app_commands.Range[int, 1, 10] = 3) -> None:
+    @arcade.command(name="treasure", description="Find the gems and avoid the stones. Take the prize whenever you want.")
+    @app_commands.describe(coins="How many coins do you play with?", stones="How many of the 16 fields hide a stone? More stones, bigger prizes")
+    async def treasure(self, interaction: discord.Interaction, coins: Coins, stones: app_commands.Range[int, 1, 10] = 3) -> None:
         lang = await self.ready(interaction, coins)
         if lang is not None:
-            await Treasure(self, interaction, lang, coins, traps).begin()
+            await Treasure(self, interaction, lang, coins, stones).begin()
 
     @arcade.command(name="rocket", description="Fly as high as you can and land before the fuel runs out.")
     @app_commands.describe(coins="How many coins do you play with?")
@@ -597,7 +597,7 @@ class ArcadeCog(commands.Cog, name="Minijátékok"):
             await interaction.response.send_message(embed=discord.Embed(title=TEXT(lang, "stats", name=target.display_name), description=text, color=Config.COLOR_INFO))
 
     async def twentyone(self, interaction: discord.Interaction, coins: int = 0) -> None:
-        """/eco games twentyone, and /game twentyone (that command is in games.py), where coins are optional."""
+        """/arcade twentyone, and /game twentyone (that command is in games.py), where coins are optional."""
         lang = await self.ready(interaction, coins)
         if lang is not None:
             await TwentyOne(self, interaction, lang, coins).begin()
